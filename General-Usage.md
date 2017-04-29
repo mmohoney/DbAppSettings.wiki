@@ -17,10 +17,10 @@ Microsoft `.Net 4.5.2` or greater
 ### Threads And Tasks
 _Background Watch Task_  - Task for monitoring the data access layer for changes. Runs indefinitely after initialization. 
 
-### Setup
-Visit the [[Setup]] page
-
 ### Exception Handling
 TODO - Argument will be made public to allow passing in a `func` to allow handling of an exception.
+
+### Setup
+Visit the [[Setup]] page
 
 ### Quick Examples
