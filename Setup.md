@@ -13,7 +13,7 @@ The public interface `IDbAppSettingDao` must be implemented in order to retrieve
 
 `IDbAppSettingDao`
 ```c#
-AppSettingDao
+public interface IAppSettingDao
 {
     IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
 
