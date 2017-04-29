@@ -18,14 +18,10 @@ Microsoft `.Net 4.5.2` or greater
 _Background Watch Task_  - Task for monitoring the data access layer for changes. Runs indefinitely after initialization. 
 
 ### Setup
-- Create an implementation of `IDbAppSettingDao` - Represents the data access portion of the settings cache. This interfaces contains two methods listed below. These are the only two interactions needed with the data access.
-    - `IEnumerable<DbAppSettingDto> GetAllDbAppSettings()` - Returns all settings from the database. Initially used to load all settings into the cache
-    - `IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate)` - Returns all settings from the database that have changed since the last time a value was retrieved
+Visit the setup page
+as retrieved
 
 ### Exception Handling
 TODO - Argument will be made public to allow passing in a `func` to allow handling of an exception.
 
 ### Quick Examples
-- `IDbAppSettingDao` 
-
-- Get up to date value:
