@@ -3,6 +3,8 @@ Below is a list of steps that must be completed in order to correctly use `DbApp
 ### Setup Steps
 - [Data Access](#data-access)
 - [Initialization](#initialization)
+- [Create Settings](#create-settings)
+- [Usage Example](#usage-example)
 
 ### Data Access
 The public interface `IDbAppSettingDao` ([IDbAppSettingDao]) must be implemented in order to retrieve values from the data access layer. If no implementation is provided, a default implementation will be kicked back always providing the setting with the `InitialValue`. This interfaces contains two methods listed below. These are the only two interactions needed with the data access.
@@ -18,6 +20,60 @@ The inner workings of `DbAppSettings` must be initialized with the class `DbAppS
     - Provides the most basic way of initializing the cache by providing the implementation of `IDbAppSettingDao`
 - `CreateAndIntialize(DbAppSettingManagerArguments arguments)`
     - Provides a way of overriding default values by passing in arguments using the `DbAppSettingManagerArguments`
+
+### Create Settings
+To keep it consistent with the .Net Settings.settings file follow these general rules
+1. Create a class to house all the assembly's settings 
+2. Place this in the assembly's Properties folder. 
+
+Example:
+```c#
+namespace DbAppSettings.Test.Mock
+{
+    public class DbAppSettingsTestSettings
+    {
+    
+    }
+}
+```
+
+Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the data access layer through the property `Value`. 
+- Note: `Value` will always provide the `InitialValue` if a value cannot be found in the data access layer.
+
+Example:
+```c#
+public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => false; }
+```
+
+- `EnableLogging` extends the base class `DbAppSetting<T, TValueType>` where `T` is itself an `TValueType` is the type of the provided value.
+- `InitialValue` is an abstract value that must be implemented. This always provides a fallback value to the caller if an up to date value cannot be provided from the data access layer. 
+- All settings should be housed in the class created in the above step
+
+Example of multiple settings:
+```c#
+namespace DbAppSettings.Test.Mock
+{
+    public class DbAppSettingsTestSettings
+    {
+        public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => false; }
+        public class MySecondSetting : DbAppSetting<MySecondSetting, int> { public override int InitialValue => 1; }
+    }
+}
+```
+
+### Usage Example
+Setup has been complete and values will be provided for each setting.
+To retreive the value use the following:
+
+`DbAppSettingsTestSettings.EnableLogging.Value` This will provide the up to date value (if available) from the data access layer OR the default value passed in `InitialValue`.
+
+Example:
+```c#
+if (DbAppSettingsTestSettings.EnableLogging.Value)
+{
+    MyLogger.Log("Test");
+}
+```
 
 [IDbAppSettingDao]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/Model/DataAccess/Interfaces/IDbAppSettingDao.cs
 [DbAppSettingCacheManager]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/DbAppSettingCacheManager.cs
