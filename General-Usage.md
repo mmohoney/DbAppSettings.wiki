@@ -6,7 +6,6 @@ This guide will introduce you to the concepts of using `DbAppSettings`. `DbAppSe
 - [Threads and Tasks](#threads-and-tasks)
 - [Exception Handling](#exception-handling)
 - [Setup](#setup)
-- [Quick Examples](#quick-examples)
 
 ### Release Notes
 Release notes will be made available after each version is published. Take time to read any breaking changes, updates or general enhancements to the code base. If any known issues are released, there will be a section defined for these.
@@ -22,5 +21,3 @@ TODO - Argument will be made public to allow passing in a `func` to allow handli
 
 ### Setup
 Visit the [[Setup]] page
-
-### Quick Examples
