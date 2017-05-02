@@ -13,11 +13,11 @@ The public interface `IDbAppSettingDao` ([IDbAppSettingDao]) must be implemented
     - Returns all settings from the database that have changed since the last time a value 
 
 ### Initialization
-In order to setup the inner workings of `DbAppSettings`, a cache manager initialization must be provided. This can be as simple as passing in the implementation for the interface `IDbAppSettingDao` above by calling `DbAppSettingCacheManager.CreateAndIntialize` or by providing arugments with the `DbAppSettingManagerArguments` class.
-
-- The most basic initialization would be to call `DbAppSettingCacheManager.CreateAndIntialize()` and pass in the implementation of the `IDbAppSettingDao`. This will internally wire up all the necessary workings to provide up to date values from the data access layer.
-    - `AppSettingCacheManager.CreateAndIntialize(new DummyDbAppSettingDao());`
-- Another initialization method can be called that will take in the argument class `DbAppSettingManagerArguments` which exposes properties to override the default behavior of the cache.
-
+The inner workings of `DbAppSettings` must be initialized with the class `DbAppSettingCacheManager` ([DbAppSettingCacheManager]). The two methods listed below are provided to initialize the cache. 
+- `CreateAndIntialize(IDbAppSettingDao)`
+    - Provides the most basic way of initializing the cache by providing the implementation of `IDbAppSettingDao`
+- `CreateAndIntialize(DbAppSettingManagerArguments arguments)`
+    - Provides a way of overriding default values by passing in arguments using the `DbAppSettingManagerArguments`
 
 [IDbAppSettingDao]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/Model/DataAccess/Interfaces/IDbAppSettingDao.cs
+[DbAppSettingCacheManager]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/DbAppSettingCacheManager.cs
