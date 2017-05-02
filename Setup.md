@@ -5,6 +5,7 @@ Below is a list of steps that must be completed in order to correctly use `DbApp
 - [Initialization](#initialization)
 - [Create Settings](#create-settings)
 - [Usage Example](#usage-example)
+- [Advanced Initialization](#advanced-initialization)
 
 ### Data Access
 The public interface `IDbAppSettingDao` ([IDbAppSettingDao]) must be implemented in order to retrieve values from the data access layer. If no implementation is provided, a default implementation will be kicked back always providing the setting with the `InitialValue`. This interfaces contains two methods listed below. These are the only two interactions needed with the data access.
@@ -20,6 +21,7 @@ The inner workings of `DbAppSettings` must be initialized with the class `DbAppS
     - Provides the most basic way of initializing the cache by providing the implementation of `IDbAppSettingDao`
 - `CreateAndIntialize(DbAppSettingManagerArguments arguments)`
     - Provides a way of overriding default values by passing in arguments using the `DbAppSettingManagerArguments`
+    - See [Advanced Initialization](#advanced-initialization) for complete details
 
 ### Create Settings
 To keep it consistent with the .Net Settings.settings file follow these general rules
@@ -62,8 +64,7 @@ namespace DbAppSettings.Test.Mock
 ```
 
 ### Usage Example
-Setup has been complete and values will be provided for each setting.
-To retreive the value use the following:
+That is it, setup has been completed. To retrieve the value use the following:
 
 `DbAppSettingsTestSettings.EnableLogging.Value` This will provide the up to date value (if available) from the data access layer OR the default value passed in `InitialValue`.
 
@@ -74,6 +75,9 @@ if (DbAppSettingsTestSettings.EnableLogging.Value)
     MyLogger.Log("Test");
 }
 ```
+
+### Advanced Initialization
+- Detail out
 
 [IDbAppSettingDao]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/Model/DataAccess/Interfaces/IDbAppSettingDao.cs
 [DbAppSettingCacheManager]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/DbAppSettingCacheManager.cs
