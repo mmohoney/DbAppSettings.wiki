@@ -13,7 +13,7 @@ The public interface `IDbAppSettingDao` ([IDbAppSettingDao]) must be implemented
 - `IEnumerable<DbAppSettingDto> GetAllDbAppSettings()` 
     - Returns all settings from the database. Initially used to load all settings into the cache
 - `IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate)` 
-    - Returns all settings from the database that have changed since the last time a value 
+    - Returns all settings from the database that have changed since the last time a value was retrieved.
 
 ### Initialization
 The inner workings of `DbAppSettings` must be initialized with the class `DbAppSettingCacheManager` ([DbAppSettingCacheManager]). The two methods listed below are provided to initialize the cache. 
@@ -28,19 +28,7 @@ To keep it consistent with the .Net Settings.settings file follow these general 
 1. Create a class to house all the assembly's settings 
 2. Place this in the assembly's Properties folder. 
 
-Example:
-```c#
-namespace DbAppSettings.Test.Mock
-{
-    public class DbAppSettingsTestSettings
-    {
-    
-    }
-}
-```
-
 Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the data access layer through the property `Value`. 
-- Note: `Value` will always provide the `InitialValue` if a value cannot be found in the data access layer.
 
 Example:
 ```c#
