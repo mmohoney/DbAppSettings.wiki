@@ -17,7 +17,12 @@ Microsoft `.Net 4.5.2` or greater
 _Background Watch Task_  - Task for monitoring the data access layer for changes. Runs indefinitely after initialization. 
 
 ### Exception Handling
-TODO - Argument will be made public to allow passing in a `func` to allow handling of an exception.
+TODO
 
 ### Setup
 Visit the [[Setup]] page
+
+### Road map
+- Lazy Load of setting one by one and monitoring changes on each setting itself
+- Exception handling
+- Wiki of Advanced Intialization
