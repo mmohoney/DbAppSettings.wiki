@@ -1,10 +1,6 @@
-This guide will introduce you to the concepts of using `DbAppSettings`. `DbAppSettings` provides a simple and effective way at updating settings inside the application without triggering a recycle or restart of the application. 
-
 ### Table of Contents
 - [Release Notes](#release-notes)
 - [Requirements](#requirements)
-- [Threads and Tasks](#threads-and-tasks)
-- [Exception Handling](#exception-handling)
 - [Setup](#setup)
 
 ### Release Notes
@@ -13,16 +9,5 @@ Release notes will be made available after each version is published. Take time 
 ### Requirements
 Microsoft `.Net 4.5.2` or greater
 
-### Threads And Tasks
-_Background Watch Task_  - Task for monitoring the data access layer for changes. Runs indefinitely after initialization. 
-
-### Exception Handling
-TODO
-
 ### Setup
 Visit the [[Setup]] page
-
-### Road map
-- Lazy Load of setting one by one and monitoring changes on each setting itself
-- Exception handling
-- Wiki of Advanced Intialization
