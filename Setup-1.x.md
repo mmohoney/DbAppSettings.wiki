@@ -2,126 +2,42 @@ The following steps must be completed in order to use `DbAppSettings`.
 
 ### Setup Steps
 - [Cache Mechanism](#cache-mechanism)
-- [Data Access](#data-access)
-- [Initialization](#initialization)
 - [Create Settings](#create-settings)
 - [Usage Example](#usage-example)
 - [Advanced Initialization](#advanced-initialization)
 
 ### Cache Mechanism
-There are two cache mechanisms two choose from currently. This guide will walk through each setup in each section.
+`DbAppSettings` uses a cache to store up to date values from the DAL. The two mechanisms are different in how they interact with the DAL but accessing settings regardless of the mechanism remains the same.
 
-1. Retrieve All (RA) settings from the DAL on initialization
+1. Retrieve All (RA) settings from the DAL on initialization 
+    - Follow the DAL and Initialization setup here: [[Setup 1.x Retrieve All]]
 2. Lazy Load (LL) each setting from the DAL when invoked for the first time
-
-### Data Access Layer (DAL)
-1. **Retrieve All (RA)**
-
-    Import the following using statement and create a class to implement the below interface
-
-    ```c#
-    using DbAppSettings.Model.DataAccess.Interfaces;
-    ```
-    ```c#
-    public interface IRetrieveAllSettingDao
-    ```
-
-    This interfaces contains two methods to implement however the caller decides.
-
-    ```c#
-    IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
-    ```
-
-    Should return all settings that are consumed by your application. This will be called on cache initialization to load the cache.
-
-    ```c#
-    IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
-    ```
-    Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
-
-2. **Lazy Load (LL)**
-
-    Import the following using statement and create a class to implement the below interface
-
-    ```c#
-    using DbAppSettings.Model.DataAccess.Interfaces;
-    ```
-    ```c#
-    public interface ILazyLoadSettingDao
-    ```
-
-    This interfaces contains two methods to implement however the caller decides. 
-
-    The first,
-    ```c#
-    DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto);
-    ```
-    Should return the DAL dto for the argument, `dbAppSettingDto`. Implementation should use the property `Key` to retrieve the correct setting.
-
-    The second (just as in RA),
-    ```c#
-    IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
-    ```
-    Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
-
-### Initialization
-The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
-
-    ```c#
-    public class DbAppSettingCacheManager
-    ```
-
-There are currently four exposed methods to initialize the settings cache. Two pertain to RA and two pertain to LL.
-
-1. **Retrieve All (RA)**
-
-    The first,
-    ```c#
-    public static void CreateAndIntialize(IRetrieveAllSettingDao retrieveAllSettingDao)
-    ```
-    Provides the most basic initialization by providing the internal workings with just a DAL implementation. If no implementation is provided, a default implementation will be provided to the cache preventing any updates to the underlying values.
-
-    The second, 
-    ```c#
-    public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
-    ```
-    Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
-     
-
-2. **Lazy Load (LL)**
-
-
- with the class `DbAppSettingCacheManager` ([DbAppSettingCacheManager]). The two methods listed below are provided to initialize the cache. 
-- `CreateAndIntialize(IDbAppSettingDao)`
-    - Provides the most basic way of initializing the cache by providing the implementation of `IDbAppSettingDao`
-- `CreateAndIntialize(DbAppSettingManagerArguments arguments)`
-    - Provides a way of overriding default values by passing in arguments using the `DbAppSettingManagerArguments`
-    - See [Advanced Initialization](#advanced-initialization) for complete details
+    - Follow the DAL and Initialization setup here: [[Setup 1.x Lazy Load]]
 
 ### Create Settings
 To keep it consistent with the .Net Settings.settings file follow these general rules
 1. Create a class to house all the assembly's settings 
 2. Place this in the assembly's Properties folder. 
 
-Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the data access layer through the property `Value`. 
+Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the DAL through the static property `Value`. 
+- `T` is the implementation of itself to force a parameterless constructor
+- `TValueType` is the type of setting. Ex: int, bool, string, object, etc...
+- `InitialValue` is an abstract value that must be provided when implementing the setting. This will always provide a fallback value to the caller if an up to date DAL value cannot be provided.
 
 Example:
 ```c#
-public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => false; }
-```
-
-- `EnableLogging` extends the base class `DbAppSetting<T, TValueType>` where `T` is itself an `TValueType` is the type of the provided value.
-- `InitialValue` is an abstract value that must be implemented. This always provides a fallback value to the caller if an up to date value cannot be provided from the data access layer. 
-- All settings should be housed in the class created in the above step
-
-Example of multiple settings:
-```c#
-namespace DbAppSettings.Test.Mock
+namespace DbAppSettings.Test.Properties
 {
+    public class MySettingsClass    //Does not need to be declared here
+    {
+        public int PropertyOne => 1;
+        public string PropertyTwo => "Settings are fun.";
+    }
+
     public class DbAppSettingsTestSettings
     {
         public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => false; }
-        public class MySecondSetting : DbAppSetting<MySecondSetting, int> { public override int InitialValue => 1; }
+        public class MyCustomObjectSetting : DbAppSetting<MyCustomObjectSetting, MySettingsClass> { public override MySettingsClass InitialValue => new MySettingsClass(); }
     }
 }
 ```
