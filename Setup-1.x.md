@@ -49,44 +49,69 @@ At this point setup should be completed. Now all is left is to initialize the `D
 ```c#
 public class DebugConsoleSettings
 {
-    public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => true; }
+    public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => false; }
 }
 ```
 
-2. Create a simple Lazy Load implementation of the interface `ILazyLoadSettingDao`. Note this will house a static dictionary to simulate the DAL which will return the setting created in step one.
+2. Create a simple Lazy Load implementation of the interface `ILazyLoadSettingDao`. Note this will house a static setting object representing a DAL poll.
 
 ```c#
 public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
 {
-    public static readonly Dictionary<string, DbAppSettingDto> DataAccessLayer = new Dictionary<string, DbAppSettingDto>
+    public static readonly DbAppSettingDto Setting = new DebugConsoleSettings.EnableLogging().ToDto();
+
+    public MyImplLazyLoadSettingDao()
     {
-        { new DebugConsoleSettings.EnableLogging().FullSettingName, new DebugConsoleSettings.EnableLogging().ToDto() }
-    };
+        Setting.Value = true.ToString();
+    }
 
     public DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto)
     {
-        if (DataAccessLayer.ContainsKey(dbAppSettingDto.Key))
-            return DataAccessLayer[dbAppSettingDto.Key];
-
-        return null;
+        return Setting;
     }
 
     public IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate)
     {
-        return new List<DbAppSettingDto>();
+        return new List<DbAppSettingDto>{ Setting };
     }
 }
 ```
 
 3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting.
 ```c#
-static void Main(string[] args)
-{
-    DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
+DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
+```
 
-    if (DebugConsoleSettings.EnableLogging.Value)
-        Console.WriteLine("Logging some info...");
+4. Sample application with output using the above steps.
+```c#
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine($"Setting default value: { new DebugConsoleSettings.EnableLogging().InitialValue }");
+
+        //Intialize the cache and our DAL
+        DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
+
+        Console.WriteLine($"Setting value: { new DebugConsoleSettings.EnableLogging().InstanceValue }");
+
+        //Update the DAL value and wait until the cache is refreshed
+        MyImplLazyLoadSettingDao.Setting.Value = false.ToString();
+        SpinWait.SpinUntil(() => !DebugConsoleSettings.EnableLogging.Value);
+
+        Console.WriteLine($"Setting value: { new DebugConsoleSettings.EnableLogging().InstanceValue }");
+
+        Console.WriteLine("Done...");
+        Console.ReadLine();
+    }
 }
+
+/*
+Setting default value: False
+Setting value: True
+Setting value: False
+Done...
+*/
 ```
 
 ### Advanced Initialization
