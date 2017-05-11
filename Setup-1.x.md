@@ -5,7 +5,7 @@
 - [Advanced Initialization](#advanced-initialization)
 
 ### Cache Mechanism
-`DbAppSettings` uses a cache to store up to date values from the DAL. The two mechanisms are different in how they interact with the DAL but accessing settings regardless of the mechanism remains the same.
+`DbAppSettings` uses a cache to store up to date values from the DAL. The different caching mechanisms are listed below:
 
 1. Retrieve All (RA) settings from the DAL on initialization 
     - Follow the DAL and Initialization setup here: [[Setup 1.x Retrieve All]]
@@ -13,16 +13,18 @@
     - Follow the DAL and Initialization setup here: [[Setup 1.x Lazy Load]]
 
 ### Create Settings
-To keep it consistent with the .Net Settings.settings file follow these general rules
+After you have chosen a cache mechanism and completed the step above, the next step is to create settings.
+
+To keep it consistent with the .Net `Settings.settings` file follow these general rules:
 1. Create a class to house all the assembly's settings 
 2. Place this in the assembly's Properties folder. 
 
 Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the DAL through the static property `Value`. 
-- `T` is the implementation of itself to force a parameterless constructor
+- `T` is the implementation of itself to force a parameterless constructor.
 - `TValueType` is the type of setting. Ex: int, bool, string, object, etc...
 - `InitialValue` is an abstract value that must be provided when implementing the setting. This will always provide a fallback value to the caller if an up to date DAL value cannot be provided.
 
-Example:
+Example class:
 ```c#
 namespace DbAppSettings.Test.Properties
 {
@@ -41,7 +43,7 @@ namespace DbAppSettings.Test.Properties
 ```
 
 ### Using Settings
-At this point setup should be completed. Below are 4 steps you can copy and paste to get up and running within a few seconds to demonstrate how easy `DbAppSettings` can be used.
+At this point setup should be completed. Below are 3 steps you can copy and paste to get up and running within a few seconds to demonstrate how easy it is to use `DbAppSettings`. In this example we will use the Lazy Load cache mechanism.
 
 1. Provide a sample setting
 ```c#
@@ -51,7 +53,7 @@ public class DebugConsoleSettings
 }
 ```
 
-2. Create a simple Lazy Load implementation of the interface `ILazyLoadSettingDao`. Note this will house a static setting object representing a DAL poll.
+2. Create a simple Lazy Load implementation of the interface `ILazyLoadSettingDao`. Note this will house a static setting object representing a DAL.
 
 ```c#
 public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
@@ -75,12 +77,12 @@ public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
 }
 ```
 
-3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting. (Code detailed in step 4)
+3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting (code detailed below).
 ```c#
 DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
 ```
 
-4. Sample application with output using the above steps.
+That is it! Run the below sample program to see real time value changes.
 ```c#
 class Program
 {
