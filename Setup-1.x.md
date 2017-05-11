@@ -2,7 +2,6 @@
 - [Cache Mechanism](#cache-mechanism)
 - [Create Settings](#create-settings)
 - [Using Settings Sample App](#using-settings)
-- [Advanced Initialization](#advanced-initialization)
 
 ### Cache Mechanism
 `DbAppSettings` uses a cache to store up to date values from the DAL. The different caching mechanisms are listed below:
@@ -23,6 +22,11 @@ Each setting must extend the class `DbAppSetting<T, TValueType>`. This base clas
 - `T` is the implementation of itself to force a parameterless constructor.
 - `TValueType` is the type of setting. Ex: int, bool, string, object, etc...
 - `InitialValue` is an abstract value that must be provided when implementing the setting. This will always provide a fallback value to the caller if an up to date DAL value cannot be provided.
+
+Import the following namespace to create settings:
+```c#
+using DbAppSettings.Model.Domain;
+```
 
 Example class:
 ```c#
@@ -113,15 +117,3 @@ Setting value: False
 Done...
 */
 ```
-
-### Advanced Initialization
-Another initialization method `CreateAndIntialize(DbAppSettingManagerArguments arguments)` can be called by passing in the argument `DbAppSettingManagerArguments`. This is a class that overrides default settings of the caching mechanism itself.
-
-There is currently one mandatory property and two optional overrides.
-
-1. `IDbAppSettingDao DbAppSettingDao { get; set; }` - An implementation of the data access layer must be provided.
-2. `List<string> Applications { get; set; }` - If any applications are passed in. The SettingCache will only pull up to date values for the specified applications. 
-3. `Func<int> CacheRefreshTimeoutMs { get; set; }` - Returns in milliseconds how long to wait before checking the data access layer for new values. Default is 5 seconds.
-
-[IDbAppSettingDao]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/Model/DataAccess/Interfaces/IDbAppSettingDao.cs
-[DbAppSettingCacheManager]: https://github.com/mmohoney/DbAppSettings/blob/master/DbAppSettings/Source/DbAppSettings/DbAppSettingCacheManager.cs
