@@ -15,7 +15,7 @@ There are two cache mechanisms two choose from currently. This guide will walk t
 2. Lazy Load (LL) each setting from the DAL when invoked for the first time
 
 ### Data Access Layer (DAL)
-**1. Retrieve All (RA)**
+1. **Retrieve All (RA)**
 
     Import the following using statement and create a class to implement the interface `IRetrieveAllSettingDao`
 
@@ -37,7 +37,7 @@ There are two cache mechanisms two choose from currently. This guide will walk t
     ```
     Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
 
-**2. Lazy Load (LL)**
+2. **Lazy Load (LL)**
 
     Import the following using statement and create a class to implement the interface `ILazyLoadSettingDao`
 
