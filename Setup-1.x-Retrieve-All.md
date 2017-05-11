@@ -1,12 +1,7 @@
-The following steps must be completed in order to use `DbAppSettings`.
-
-### Setup Steps
-- [Cache Mechanism](#cache-mechanism)
-- [Data Access](#data-access-layer)
+### Retrieve All (RA) Cache Mechanism Setup Steps
+- [Data Access Layer (DAL)](#data-access-layer)
 - [Initialization](#initialization) 
-
-### Cache Mechanism
-Retrieve All (RA) settings from the DAL on initialization
+- [Advanced Initialization](#advanced-initialization)
 
 ### Data Access Layer
 
@@ -50,4 +45,14 @@ Provides the most basic initialization by providing the internal workings with j
 public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
 ```
 Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
+
+
+### Advanced Initialization
+Another initialization method `CreateAndIntialize(DbAppSettingManagerArguments arguments)` can be called by passing in the argument `DbAppSettingManagerArguments`. This is a class that overrides default settings of the caching mechanism itself.
+
+There is currently one mandatory property and two optional overrides.
+
+1. `IDbAppSettingDao DbAppSettingDao { get; set; }` - An implementation of the data access layer must be provided.
+2. `List<string> Applications { get; set; }` - If any applications are passed in. The SettingCache will only pull up to date values for the specified applications. 
+3. `Func<int> CacheRefreshTimeoutMs { get; set; }` - Returns in milliseconds how long to wait before checking the data access layer for new values. Default is 5 seconds.
      
