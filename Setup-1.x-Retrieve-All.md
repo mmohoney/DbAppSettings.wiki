@@ -27,10 +27,30 @@ This interfaces contains two methods to implement however the caller decides.
 ```c#
 IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
 ```
-
 Should return all settings that are consumed by your application. This will be called on cache initialization to load the cache.
 
 ```c#
 IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
 ```
 Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
+
+### Initialization
+The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
+
+```c#
+public class DbAppSettingCacheManager
+```
+
+There are two methods that pertain to this cache mechanism.
+
+```c#
+public static void CreateAndIntialize(IRetrieveAllSettingDao retrieveAllSettingDao)
+```
+Provides the most basic initialization by providing the internal workings with just a DAL implementation. If no implementation is provided, a default implementation will be provided to the cache preventing any updates to the underlying values.
+
+
+```c#
+public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
+```
+Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
+     
