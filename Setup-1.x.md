@@ -3,7 +3,7 @@ The following steps must be completed in order to use `DbAppSettings`.
 ### Setup Steps
 - [Cache Mechanism](#cache-mechanism)
 - [Create Settings](#create-settings)
-- [Usage Example](#usage-example)
+- [Using Settings](#using-settings)
 - [Advanced Initialization](#advanced-initialization)
 
 ### Cache Mechanism
@@ -42,16 +42,50 @@ namespace DbAppSettings.Test.Properties
 }
 ```
 
-### Usage Example
-That is it, setup has been completed. To retrieve the value use the following:
+### Using Settings
+At this point setup should be completed. Now all is left is to initialize the `DbAppSettingCacheManager` and use the settings.
 
-`DbAppSettingsTestSettings.EnableLogging.Value` This will provide the up to date value (if available) from the data access layer OR the default value passed in `InitialValue`.
-
-Example:
+1. Provide a sample setting
 ```c#
-if (DbAppSettingsTestSettings.EnableLogging.Value)
+public class DebugConsoleSettings
 {
-    MyLogger.Log("Test");
+    public class EnableLogging : DbAppSetting<EnableLogging, bool> { public override bool InitialValue => true; }
+}
+```
+
+2. Create a simple Lazy Load implementation of the interface `ILazyLoadSettingDao`. Note this will house a static dictionary to simulate the DAL which will return the setting created in step one.
+
+```c#
+public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
+{
+    public static readonly Dictionary<string, DbAppSettingDto> DataAccessLayer = new Dictionary<string, DbAppSettingDto>
+    {
+        { new DebugConsoleSettings.EnableLogging().FullSettingName, new DebugConsoleSettings.EnableLogging().ToDto() }
+    };
+
+    public DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto)
+    {
+        if (DataAccessLayer.ContainsKey(dbAppSettingDto.Key))
+            return DataAccessLayer[dbAppSettingDto.Key];
+
+        return null;
+    }
+
+    public IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate)
+    {
+        return new List<DbAppSettingDto>();
+    }
+}
+```
+
+3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting.
+```c#
+static void Main(string[] args)
+{
+    DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
+
+    if (DebugConsoleSettings.EnableLogging.Value)
+        Console.WriteLine("Logging some info...");
 }
 ```
 
