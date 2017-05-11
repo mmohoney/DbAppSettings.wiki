@@ -1,8 +1,15 @@
 Welcome to the DbAppSettings wiki!
 
-### Starting out...
+### Table of Contents
+- [Release Notes](#release-notes)
+- [Requirements](#requirements)
+- [Setup](#setup)
 
-Check out the [DbAppSettings Home](https://github.com/mmohoney/DbAppSettings) for source code
+### Release Notes
+Release notes will be made available after each version is published. Take time to read any breaking changes, updates or general enhancements to the code base. If any known issues are released, there will be a section defined for these.
 
-* [[Overview]] - **Start here** it's important you read this!
-* [[Setup]] - Steps to quickly include `DbAppSettings` in your solutions!
+### Requirements
+Microsoft `.Net 4.5.2` or greater
+
+### Setup
+Visit the [[Setup]] page
