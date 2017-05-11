@@ -1,5 +1,3 @@
-The following steps must be completed in order to use `DbAppSettings`. 
-
 ### Setup Steps
 - [Cache Mechanism](#cache-mechanism)
 - [Create Settings](#create-settings)
