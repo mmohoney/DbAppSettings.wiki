@@ -43,7 +43,7 @@ namespace DbAppSettings.Test.Properties
 ```
 
 ### Using Settings
-At this point setup should be completed. Now all is left is to initialize the `DbAppSettingCacheManager` and use the settings.
+At this point setup should be completed. Below are 4 steps you can copy and paste to get up and running within a few seconds to demonstrate how easy `DbAppSettings` can be used.
 
 1. Provide a sample setting
 ```c#
@@ -62,7 +62,7 @@ public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
 
     public MyImplLazyLoadSettingDao()
     {
-        Setting.Value = true.ToString();
+        Setting.Value = true.ToString();    //Initially set to true in DAL
     }
 
     public DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto)
@@ -77,7 +77,7 @@ public class MyImplLazyLoadSettingDao : ILazyLoadSettingDao
 }
 ```
 
-3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting.
+3. Initialize `DbAppSettingCacheManager` with your implementation above and use the setting. (Code detailed in step 4)
 ```c#
 DbAppSettingCacheManager.CreateAndIntialize(new MyImplLazyLoadSettingDao());
 ```
