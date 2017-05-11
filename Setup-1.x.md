@@ -17,21 +17,23 @@ There are two cache mechanisms two choose from currently. This guide will walk t
 ### Data Access Layer (DAL)
 1. **Retrieve All (RA)**
 
-    Import the following using statement and create a class to implement the interface `IRetrieveAllSettingDao`
+    Import the following using statement and create a class to implement the below interface
 
     ```c#
     using DbAppSettings.Model.DataAccess.Interfaces;
     ```
+    ```c#
+    public interface IRetrieveAllSettingDao
+    ```
 
-    There are two methods to implement however you may choose. 
+    This interfaces contains two methods to implement however the caller decides.
 
-    The first,
     ```c#
     IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
     ```
+
     Should return all settings that are consumed by your application. This will be called on cache initialization to load the cache.
 
-    The second,
     ```c#
     IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
     ```
@@ -39,13 +41,16 @@ There are two cache mechanisms two choose from currently. This guide will walk t
 
 2. **Lazy Load (LL)**
 
-    Import the following using statement and create a class to implement the interface `ILazyLoadSettingDao`
+    Import the following using statement and create a class to implement the below interface
 
     ```c#
     using DbAppSettings.Model.DataAccess.Interfaces;
     ```
+    ```c#
+    public interface ILazyLoadSettingDao
+    ```
 
-    There are two methods to implement however you may choose. 
+    This interfaces contains two methods to implement however the caller decides. 
 
     The first,
     ```c#
@@ -60,7 +65,33 @@ There are two cache mechanisms two choose from currently. This guide will walk t
     Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
 
 ### Initialization
-The inner workings of `DbAppSettings` must be initialized with the class `DbAppSettingCacheManager` ([DbAppSettingCacheManager]). The two methods listed below are provided to initialize the cache. 
+The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
+
+    ```c#
+    public class DbAppSettingCacheManager
+    ```
+
+There are currently four exposed methods to initialize the settings cache. Two pertain to RA and two pertain to LL.
+
+1. **Retrieve All (RA)**
+
+    The first,
+    ```c#
+    public static void CreateAndIntialize(IRetrieveAllSettingDao retrieveAllSettingDao)
+    ```
+    Provides the most basic initialization by providing the internal workings with just a DAL implementation. If no implementation is provided, a default implementation will be provided to the cache preventing any updates to the underlying values.
+
+    The second, 
+    ```c#
+    public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
+    ```
+    Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
+     
+
+2. **Lazy Load (LL)**
+
+
+ with the class `DbAppSettingCacheManager` ([DbAppSettingCacheManager]). The two methods listed below are provided to initialize the cache. 
 - `CreateAndIntialize(IDbAppSettingDao)`
     - Provides the most basic way of initializing the cache by providing the implementation of `IDbAppSettingDao`
 - `CreateAndIntialize(DbAppSettingManagerArguments arguments)`
