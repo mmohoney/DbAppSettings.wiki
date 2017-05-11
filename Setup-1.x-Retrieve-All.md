@@ -4,9 +4,6 @@ The following steps must be completed in order to use `DbAppSettings`.
 - [Cache Mechanism](#cache-mechanism)
 - [Data Access](#data-access-layer)
 - [Initialization](#initialization) 
-- [Create Settings](#create-settings)
-- [Usage Example](#usage-example)
-- [Advanced Initialization](#advanced-initialization)
 
 ### Cache Mechanism
 Retrieve All (RA) settings from the DAL on initialization
