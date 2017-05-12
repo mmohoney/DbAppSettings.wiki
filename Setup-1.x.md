@@ -1,7 +1,7 @@
 ### Setup Steps
 - [Cache Mechanism](#cache-mechanism)
 - [Create Settings](#create-settings)
-- [Using Settings Sample App](#using-settings)
+- [Example App](#using-settings)
 
 ### Cache Mechanism
 `DbAppSettings` uses a cache to store up to date values from the DAL. The different caching mechanisms are listed below:
