@@ -14,17 +14,17 @@ using DbAppSettings.Model.DataAccess.Interfaces;
 public interface IRetrieveAllSettingDao
 ```
 
-This interfaces contains two methods to implement however the caller decides.
+The interface contains two methods for the caller to implement below:
 
-```c#
-IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
-```
-Should return all settings that are consumed by your application. This will be called on cache initialization to load the cache.
-
-```c#
-IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
-```
-Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
+1. The first, should return all settings that are consumed by your application. This will be called on cache initialization to load the cache.
+    ```c#
+    IEnumerable<DbAppSettingDto> GetAllDbAppSettings();
+    ```
+   
+2. Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
+    ```c#
+    IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
+    ```
 
 ### Initialization
 The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
@@ -33,26 +33,42 @@ The inner workings of `DbAppSettings` must be initialized by invoking methods in
 public class DbAppSettingCacheManager
 ```
 
-There are two methods that pertain to this cache mechanism.
+There are two methods that pertain to this cache mechanism listed below:
 
-```c#
-public static void CreateAndIntialize(IRetrieveAllSettingDao retrieveAllSettingDao)
-```
-Provides the most basic initialization by providing the internal workings with just a DAL implementation. If no implementation is provided, a default implementation will be provided to the cache preventing any updates to the underlying values.
+1. The first, is the most basic which just provides the cache with an implementation of the DAL. If null is passed in, a default implementation will be provided to the cache preventing any updates to the underlying values.
+    ```c#
+    public static void CreateAndIntialize(IRetrieveAllSettingDao retrieveAllSettingDao)
+    ```
 
-
-```c#
-public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
-```
-Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
-
+2. The second, provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. This is detailed in the below section.
+    ```c#
+    public static void CreateAndIntialize(RetrieveAllManagerArguments retrieveAllManagerArguments)
+    ```
 
 ### Advanced Initialization
-Another initialization method `CreateAndIntialize(DbAppSettingManagerArguments arguments)` can be called by passing in the argument `DbAppSettingManagerArguments`. This is a class that overrides default settings of the caching mechanism itself.
+By providing the class `RetrieveAllManagerArguments ` to the initialization method above, you can provide additional logic to the cache.
 
-There is currently one mandatory property and two optional overrides.
+Listed below are what can be provided:
+1. By default the cache will poll the DAL every 5 second to ask for any changed settings. By providing a `Func<TimeSpan>` the cache will poll the DAL by this value.
+    ```c#
+    public Func<TimeSpan> CacheRefreshTimeout { get; set; }
+    ```
 
-1. `IDbAppSettingDao DbAppSettingDao { get; set; }` - An implementation of the data access layer must be provided.
-2. `List<string> Applications { get; set; }` - If any applications are passed in. The SettingCache will only pull up to date values for the specified applications. 
-3. `Func<int> CacheRefreshTimeoutMs { get; set; }` - Returns in milliseconds how long to wait before checking the data access layer for new values. Default is 5 seconds.
+2. Functionality has been added to save a new setting if it does not exist in the DAL. This may be a new setting that was added in the app but never inserted into the DAL. By provided an implementation to the interface `ISaveNewSettingDao` the cache will `lock` when it finds a setting that does not exist and insert it into the DAL.
+    ```c#
+    public ISaveNewSettingDao SaveNewSettingDao { get; set; }
+    ```
+Import the following using statement and create a class to implement the below interface
+```c#
+using DbAppSettings.Model.DataAccess.Interfaces;
+```
+```c#
+public interface ISaveNewSettingDao
+```
      
+The interface contains one method for the caller to implement below:
+
+1. This method should be an insert statement that will insert the argument `DbAppSettingDto` into the DAL.
+    ```c#
+    void SaveNewSettingIfNotExists(DbAppSettingDto dbAppSettingDto);
+    ```
