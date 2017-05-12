@@ -6,7 +6,18 @@ Welcome to the DbAppSettings wiki!
 - [Setup](#setup)
 
 ### Release Notes
-Release notes will be made available after each version is published. Take time to read any breaking changes, updates or general enhancements to the code base. If any known issues are released, there will be a section defined for these.
+| Version    | Notes | Supported|
+| ----------:|------:|---------:|
+| 0.x.x      |Initial version and concept| No |
+| 1.0.1-b    |*Breaking changes - Major refactor of logic. See notes below.| Yes |
+
+- 1.0.1-b
+    - Lazy Load cache mechanism added
+    - Breaking changes
+        - `IDbAppSettingDao` renamed to `IRetrieveAllSettingDao`
+        - `DbAppSettingManagerArguments` renamed to `RetrieveAllManagerArguments` and moved to `DbAppSettings.Model.Service.CacheManager.Arguments`
+        - v0.x.x depreciated 
+        - [[Setup v1.x]] has been reworked for new v1.x
 
 ### Requirements
 Microsoft `.Net 4.5.2` or greater
