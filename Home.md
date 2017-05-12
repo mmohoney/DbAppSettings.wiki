@@ -12,4 +12,4 @@ Release notes will be made available after each version is published. Take time 
 Microsoft `.Net 4.5.2` or greater
 
 ### Setup
-Visit the [[Setup]] page
+Visit the [[Setup v1.x]] page
