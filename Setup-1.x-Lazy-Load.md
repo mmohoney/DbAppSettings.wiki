@@ -1,12 +1,7 @@
-The following steps must be completed in order to use `DbAppSettings`.
-
-### Setup Steps
-- [Cache Mechanism](#cache-mechanism)
-- [Data Access](#data-access-layer)
+### Lazy Load (LL) Cache Mechanism Setup Steps
+- [Data Access Layer (DAL)](#data-access-layer)
 - [Initialization](#initialization) 
-
-### Cache Mechanism
-Lazy Load (LL) settings from the DAL on initialization
+- [Advanced Initialization](#advanced-initialization)
 
 ### Data Access Layer
 
@@ -19,17 +14,17 @@ using DbAppSettings.Model.DataAccess.Interfaces;
 public interface ILazyLoadSettingDao
 ```
 
-This interfaces contains two methods to implement however the caller decides.
+The interface contains two methods for the caller to implement below:
 
-```c#
-DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto);
-```
-Should return the DAL dto for the argument, `dbAppSettingDto`. Implementation should use the property `Key` to retrieve the correct setting.
+1. The first, should return the DAL dto for the argument, `dbAppSettingDto`. Implementation should use the property `Key` to retrieve the correct setting.
+    ```c#
+    DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto);
+    ```
 
-```c#
-IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
-```
-Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
+2. Should return any settings that have changed since the supplied argument, `latestDbAppSettingChangedDate`. The cache will use these values to update any values it previously had stored.
+    ```c#
+    IEnumerable<DbAppSettingDto> GetChangedDbAppSettings(DateTime? latestDbAppSettingChangedDate);
+    ```
 
 ### Initialization
 The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
@@ -38,16 +33,17 @@ The inner workings of `DbAppSettings` must be initialized by invoking methods in
 public class DbAppSettingCacheManager
 ```
 
-There are two methods that pertain to this cache mechanism.
+There are two methods that pertain to this cache mechanism listed below:
 
-```c#
-public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
-```
-Provides the most basic initialization by providing the internal workings with just a DAL implementation. If no implementation is provided, a default implementation will be provided to the cache preventing any updates to the underlying values.
+1. The first, is the most basic which just provides the cache with an implementation of the DAL. If null is passed in, a default implementation will be provided to the cache preventing any updates to the underlying values.
+    ```c#
+    public static void CreateAndIntialize(ILazyLoadSettingDao lazyLoadSettingDao)
+    ```
 
+2. The second, provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. This is detailed in the below section.
+    ```c#
+    public static void CreateAndIntialize(LazyLoadManagerArguments lazyLoadManagerArguments)
+    ```
 
-```c#
-public static void CreateAndIntialize(LazyLoadManagerArguments lazyLoadManagerArguments)
-```
-Provides a more advanced way of initializing the cache by allowing a set of parameters to be passed in. 
-     
+### Advanced Initialization
+As this pertains to both cache mechanisms, please see [[Setup 1.x Advanced Initialization]]
