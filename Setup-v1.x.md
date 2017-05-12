@@ -7,9 +7,9 @@
 `DbAppSettings` uses a cache to store up-to-date values from the DAL. The different caching mechanisms are listed below:
 
 1. Retrieve All (RA) settings from the DAL on initialization 
-    - Follow the DAL and Initialization setup here: [[Setup 1.x Retrieve All]]
+    - Follow the DAL and Initialization setup here: [[Setup v1.x Retrieve All]]
 2. Lazy Load (LL) each setting from the DAL when invoked for the first time
-    - Follow the DAL and Initialization setup here: [[Setup 1.x Lazy Load]]
+    - Follow the DAL and Initialization setup here: [[Setup v1.x Lazy Load]]
 
 ### Create Settings
 After you have chosen a cache mechanism and completed the step above, the next step is to create settings.
