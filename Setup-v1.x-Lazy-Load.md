@@ -5,7 +5,7 @@
 
 ### Data Access Layer
 
-Import the following using statement and create a class to implement the below interface
+Import the following using statement and create a class to implement the below interface:
 
 ```c#
 using DbAppSettings.Model.DataAccess.Interfaces;
@@ -16,7 +16,7 @@ public interface ILazyLoadSettingDao
 
 The interface contains two methods for the caller to implement below:
 
-1. The first, should return the DAL dto for the argument, `dbAppSettingDto`. Implementation should use the property `Key` to retrieve the correct setting.
+1. The first, should return the DAL dto for the argument, `dbAppSettingDto`. Implementation should use the property `dbAppSettingDto.Key` to retrieve the correct setting.
     ```c#
     DbAppSettingDto GetDbAppSetting(DbAppSettingDto dbAppSettingDto);
     ```
@@ -27,7 +27,7 @@ The interface contains two methods for the caller to implement below:
     ```
 
 ### Initialization
-The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class
+The inner workings of `DbAppSettings` must be initialized by invoking methods in the following class:
 
 ```c#
 public class DbAppSettingCacheManager
@@ -46,4 +46,4 @@ There are two methods that pertain to this cache mechanism listed below:
     ```
 
 ### Advanced Initialization
-As this pertains to both cache mechanisms, please see [[Setup 1.x Advanced Initialization]]
+As this pertains to both cache mechanisms, please see [[Setup v1.x Advanced Initialization]]
