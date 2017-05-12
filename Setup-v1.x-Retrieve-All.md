@@ -5,7 +5,7 @@
 
 ### Data Access Layer
 
-Import the following using statement and create a class to implement the below interface
+Import the following using statement and create a class to implement the below interface:
 
 ```c#
 using DbAppSettings.Model.DataAccess.Interfaces;
