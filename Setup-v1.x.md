@@ -18,10 +18,11 @@ To keep it consistent with the .Net `Settings.settings` file follow these genera
 1. Create a class to house all the assembly's settings 
 2. Place this in the assembly's Properties folder. 
 
-Each setting must extend the class `DbAppSetting<T, TValueType>`. This base class allows settings to realize updates from the DAL through the static property `Value`. 
+Each setting must extend the class `DbAppSetting<T, TValueType>`.
 - `T` is the implementation of itself to force a parameterless constructor.
 - `TValueType` is the type of setting. Ex: int, bool, string, object, etc...
 - `InitialValue` is an abstract value that must be provided when implementing the setting. This will always provide a fallback value to the caller if an up-to-date DAL value cannot be provided.
+- `Value` represents the up-to-date value from the DAL or the `InitialValue` if the DAL cannot be accessed.
 
 Import the following namespace to create settings:
 ```c#
