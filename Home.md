@@ -9,10 +9,10 @@ Welcome to the DbAppSettings wiki!
 | Version    | Notes | Supported|
 | ----------:|------:|---------:|
 | 0.x.x      |Initial version and concept| No |
-| 1.0.2-b    |*Breaking changes - Major refactor of logic. See notes below.| Yes |
+| 1.0.2      |*Breaking changes - Major refactor of logic. See notes below.| Yes |
 | 1.0.3-b    |Added new way of fetching normal Settings.settings with DAL updates.| Yes |
 
-- 1.0.2-b
+- 1.0.2
     - Lazy Load cache mechanism added
     - Breaking changes
         - `IDbAppSettingDao` renamed to `IRetrieveAllSettingDao`
